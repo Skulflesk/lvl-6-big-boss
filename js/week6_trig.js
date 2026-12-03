@@ -5,6 +5,7 @@ var timer;
 var interval;
 var player;
 var pearl;
+var death;
 
 canvas = document.getElementById("canvas");
 context = canvas.getContext("2d");
@@ -57,14 +58,16 @@ function animate()
 
     player.drawTriangle();
     pearl.drawCircle();
-	
-	
-	if(pearl.hitTestObject(player))
-    {
-        clearInterval(timer);
-		showImage("https://github.com/Skulflesk/lvl-6-big-boss/blob/main/Images/EXPLOAD.png", 150, 150, "Placeholder Image");
-        // location.reload();
-    }
+}	
+	function death()
+	{
+		if(pearl.hitTestObject(player))
+		{
+			clearInterval(timer);
+			showImage("https://github.com/Skulflesk/lvl-6-big-boss/blob/main/Images/EXPLOAD.png", 150, 150, "Placeholder Image");
+			setTimeout(PlaceholderImage, 3000);
+			location.reload();
+		}
 }
 
 function angularMovement()
