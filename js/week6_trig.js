@@ -41,7 +41,7 @@ function animate()
     var distance = Math.sqrt(dx * dx + dy * dy);
 
     // move pearl toward player when within 300 pixels
-    if(distance < 300)
+    if(distance < 30000)
     {
         pearl.vx = dx / distance * 2;
         pearl.vy = dy / distance * 2;
@@ -61,18 +61,18 @@ function animate()
 
         img.onload = function()
         {
-            // Clear canvas
+            
             context.clearRect(0, 0, canvas.width, canvas.height);
 
-            // Display explosion image
+            
             context.drawImage(img, player.x - 50, player.y - 50, 100, 100);
 
 			context.font = "30px Arial";
-context.fillStyle = "red";
-context.textAlign = "center";
-context.fillText("DEAD", canvas.width / 2, canvas.height / 2 + 100);
+			context.fillStyle = "red";
+			context.textAlign = "center";
+			context.fillText("DEAD", canvas.width / 2, canvas.height / 2 + 100);
 
-            // Wait 3 seconds before reloading
+            
             setTimeout(function()
             {
                 location.reload();
