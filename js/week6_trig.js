@@ -1,17 +1,10 @@
-//--------------------Goal - To find an angle and rotate a turret to that angle--------------------------
-//--------------------Description - Make the blue turret aim at the player even if the player moves.
-//--------------------Don't touch the walls.------------------------------------------------------------------
-//--------------------Read the commented instructions below to complete this assignment----------------------
-//--------------------Upload your completed file to the ict server and submit a link-------------------------
 
 var canvas;
 var context;
 var timer;
 var interval;
 var player;
-var turret;
-var bullet;
-var canvasTrigger;
+var pearl;
 
 canvas = document.getElementById("canvas");
 context = canvas.getContext("2d");
@@ -19,11 +12,7 @@ context = canvas.getContext("2d");
 player = new GameObject();
 player.force = 1;
 
-turret = new GameObject({x:200, y:200, width:25, color:"cyan"});
-
-bullet = new GameObject({x:200, y:200, width:25, color:"magenta"});
-
-canvasTrigger = new GameObject({width:canvas.width, height:canvas.height});
+pearl = new GameObject({x:200, y:200, width:25, color:"cyan"});
 
 //friction
 var fX = .80;
@@ -46,41 +35,28 @@ function animate()
     //a and d rotate the triangle
     angularMovement();
 
-    //------------------------------------------------------
-    //Make the turret aim at the player
-    //------------------------------------------------------
+    //calculate distance between player and pearl
+    var dx = player.x - pearl.x;
+    var dy = player.y - pearl.y;
+    var distance = Math.sqrt(dx * dx + dy * dy);
 
-    var dx = player.x - turret.x;
-    var dy = player.y - turret.y;
-
-    turret.angle = Math.atan2(dy, dx) * 180 / Math.PI;
-
-    //------------------------------------------------------
-
-    if(bullet.hitTestObject(canvasTrigger) == false)
+    //move pearl toward player when within 300 pixels
+    if(distance < 300)
     {
-        bullet.x = turret.x;
-        bullet.y = turret.y;
+        pearl.vx = dx / distance * 2;
+        pearl.vy = dy / distance * 2;
+        pearl.move();
     }
 
-    if(bullet.x == turret.x && bullet.y == turret.y)
+    //if pearl hits player move it off screen
+    if(distance < 20)
     {
-        bullet.vx = Math.cos(turret.angle * Math.PI/180) * 5;
-        bullet.vy = Math.sin(turret.angle * Math.PI/180) * 5;
-    }
-
-    bullet.move();
-
-    //Check if the bullet hits the player
-    if(bullet.hitTestObject(player))
-    {
-        clearInterval(timer);
-        location.reload();
+        pearl.x = -100;
+        pearl.y = -100;
     }
 
     player.drawTriangle();
-    turret.drawTriangle();
-    bullet.drawCircle();
+    pearl.drawCircle();
 }
 
 function angularMovement()
@@ -90,7 +66,7 @@ function angularMovement()
         //Convert Angle to Radians
         var radians = player.angle * Math.PI/180;
 
-        //Calculate acceleration modifiers
+        //Calculate acceleration modifiers (length and height of triangle)
         player.ax = Math.cos(radians);
         player.ay = Math.sin(radians);
 
@@ -103,7 +79,7 @@ function angularMovement()
         //Convert Angle to Radians
         var radians = player.angle * Math.PI/180;
 
-        //Calculate acceleration modifiers
+        //Calculate acceleration modifiers (length and height of triangle)
         player.ax = Math.cos(radians);
         player.ay = Math.sin(radians);
 
