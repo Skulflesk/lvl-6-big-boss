@@ -62,8 +62,8 @@ function animate()
 	if(pearl.hitTestObject(player))
     {
         clearInterval(timer);
-		
-        location.reload();
+		showImage("Images/EXPLOAD.png", 150, 150, "Placeholder Image");
+        // location.reload();
     }
 }
 
