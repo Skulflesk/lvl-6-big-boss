@@ -57,6 +57,14 @@ function animate()
 
     player.drawTriangle();
     pearl.drawCircle();
+	
+	
+	if(pearl.hitTestObject(player))
+    {
+        clearInterval(timer);
+		
+        location.reload();
+    }
 }
 
 function angularMovement()
@@ -110,9 +118,9 @@ function angularMovement()
     player.move();
 }
 
-if(bullet.hitTestObject(player))
+if(pearl.hitTestObject(player))
     {
         clearInterval(timer);
-		
+
         location.reload();
     }
