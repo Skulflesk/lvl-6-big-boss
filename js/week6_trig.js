@@ -62,7 +62,7 @@ function animate()
 	if(pearl.hitTestObject(player))
     {
         clearInterval(timer);
-		showImage("Images/EXPLOAD.png", 150, 150, "Placeholder Image");
+		showImage("https://github.com/Skulflesk/lvl-6-big-boss/blob/main/Images/EXPLOAD.png", 150, 150, "Placeholder Image");
         // location.reload();
     }
 }
@@ -118,9 +118,3 @@ function angularMovement()
     player.move();
 }
 
-if(pearl.hitTestObject(player))
-    {
-        clearInterval(timer);
-
-        location.reload();
-    }
