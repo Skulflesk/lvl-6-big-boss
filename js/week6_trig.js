@@ -110,10 +110,9 @@ function angularMovement()
     player.move();
 }
 
-function angularMovement()
-{
-    if(pearl.x > player.x)
-	{
+if(bullet.hitTestObject(player))
+    {
+        clearInterval(timer);
 		
-	}
-}
+        location.reload();
+    }
