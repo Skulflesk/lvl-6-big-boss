@@ -1,6 +1,3 @@
-
-
-
 var canvas;
 var context;
 var timer;
@@ -16,13 +13,13 @@ player.force = 1;
 
 pearl = new GameObject({x:200, y:200, width:25, color:"cyan"});
 
-//friction
+// friction
 var fX = .80;
 var fY = .80;
 
 var angle = 0;
 
-//gravity gets added to the vy
+// gravity gets added to the vy
 var gravity = 0;
 
 interval = 1000/60;
@@ -32,17 +29,18 @@ function animate()
 {
     context.clearRect(0,0,canvas.width, canvas.height);
 
-    /*-----------This function move the player-----------*/
-    //w and s move forward and backward
-    //a and d rotate the triangle
+    /*-----------This function moves the player-----------*/
+
+    // w and s move forward and backward
+    // a and d rotate the triangle
     angularMovement();
 
-    //calculate distance between player and pearl
+    // calculate distance between player and pearl
     var dx = player.x - pearl.x;
     var dy = player.y - pearl.y;
     var distance = Math.sqrt(dx * dx + dy * dy);
 
-    //move pearl toward player when within 300 pixels
+    // move pearl toward player when within 300 pixels
     if(distance < 300)
     {
         pearl.vx = dx / distance * 2;
@@ -50,19 +48,38 @@ function animate()
         pearl.move();
     }
 
-    //if pearl hits player move it off screen
+    // if pearl hits player
     if(distance < 20)
     {
-        pearl.x = -100;
-        pearl.y = -100;
-		img.src = "https://github.com/Skulflesk/lvl-6-big-boss/blob/main/Images/EXPLOAD.png"
-		// clearInterval(timer);
-			// showImage("https://github.com/Skulflesk/lvl-6-big-boss/blob/main/Images/EXPLOAD.png", 150, 150, "Placeholder Image");
-			// setTimeout(PlaceholderImage, 3000);
-			location.reload();
-	
-        
-    
+        // Stop the game animation
+        clearInterval(timer);
+
+        // Load explosion image
+        var img = new Image();
+
+        img.src = "https://raw.githubusercontent.com/Skulflesk/lvl-6-big-boss/main/Images/EXPLOAD.png";
+
+        img.onload = function()
+        {
+            // Clear canvas
+            context.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Display explosion image
+            context.drawImage(img, player.x - 50, player.y - 50, 100, 100);
+
+			context.font = "30px Arial";
+context.fillStyle = "red";
+context.textAlign = "center";
+context.fillText("DEAD", canvas.width / 2, canvas.height / 2 + 100);
+
+            // Wait 3 seconds before reloading
+            setTimeout(function()
+            {
+                location.reload();
+            }, 3000);
+        };
+
+        return;
     }
 
     player.drawTriangle();
@@ -73,10 +90,10 @@ function angularMovement()
 {
     if(w)
     {
-        //Convert Angle to Radians
+        // Convert Angle to Radians
         var radians = player.angle * Math.PI/180;
 
-        //Calculate acceleration modifiers (length and height of triangle)
+        // Calculate acceleration modifiers
         player.ax = Math.cos(radians);
         player.ay = Math.sin(radians);
 
@@ -86,10 +103,10 @@ function angularMovement()
 
     if(s)
     {
-        //Convert Angle to Radians
+        // Convert Angle to Radians
         var radians = player.angle * Math.PI/180;
 
-        //Calculate acceleration modifiers (length and height of triangle)
+        // Calculate acceleration modifiers
         player.ax = Math.cos(radians);
         player.ay = Math.sin(radians);
 
@@ -97,25 +114,25 @@ function angularMovement()
         player.vy += player.ay * -player.force;
     }
 
-    //Rotate Counter Clockwise
+    // Rotate Counter Clockwise
     if(a)
     {
         player.angle-=2;
     }
 
-    //Rotate Clockwise
+    // Rotate Clockwise
     if(d)
     {
         player.angle+=2;
     }
 
-    //apply physics to velocity
+    // Apply physics to velocity
     player.vx *= fX;
     player.vy *= fY;
 
-    //apply gravity to velocity
+    // Apply gravity to velocity
     player.vy += gravity;
 
-    //move player
+    // Move player
     player.move();
 }
