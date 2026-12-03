@@ -109,3 +109,11 @@ function angularMovement()
     //move player
     player.move();
 }
+
+function angularMovement()
+{
+    if(pearl.x > player.x)
+	{
+		
+	}
+}
